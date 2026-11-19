@@ -31,7 +31,7 @@
 
 ## Engineering highlights
 
-- **AI that looks things up.** The chat advisor uses Claude tool calling: it searches the shop and reads a product's details from the live database before recommending it, in a bounded loop where bad calls come back as errors the model can correct.
+- **AI that looks things up.** The chat advisor uses Claude tool calling: it searches the shop and reads a product's details from the live database before recommending it, in a bounded loop where bad calls come back as errors the model can correct. Answers stream to the shop as they are written, one JSON event per line, so the reply starts appearing at once.
 - **AI that can't invent products.** Claude returns structured JSON that is validated against a schema, and every product it suggests is checked against live inventory before a shopper sees it.
 - **AI cost cut by more than 95%.** Moving to a smaller model, caching the catalog prompt, reusing finished routines for repeated quiz answers and adding a per-customer daily quota brought the cost of an answer from about 13¢ to well under 1¢, with no visible drop in quality.
 - **Correct in three languages.** Answers come back in the shopper's language, with automatic checks that Uzbek text stays in Latin script and uses the right letters.
